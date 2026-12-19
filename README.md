@@ -7,21 +7,24 @@
 Entry for the make.fun bounty "Self-Incriminating Bug Lines".
 
 `main.ts` writes the bug-report subject line to `/output/entry.txt`.
-The line opens with tracker furniture — severity and a 100%
-reproduction claim — so it reads as a grave checkout defect, until
-the condition gives the reporter away: the total only goes negative
-when they apply a staff discount they granted to themselves.
+The line opens with plain tracker furniture — a "Bug:" tag and a
+dead laptop keyboard — so it reads as a routine hardware failure,
+until the cause clause gives the reporter away: the keyboard
+stopped working right after they poured iced matcha on it to test
+the "spill-resistant" claim.
 
 Design notes:
 
-- The confession is buried in the repro condition, not announced:
-  "only when I apply" narrows the bug to one person's behaviour,
-  and "I granted myself" turns that behaviour into self-dealing.
-- Severity and repro tags do the deadpan work — the more formal the
-  frame, the funnier the quiet admission inside it.
+- The confession is buried in the cause, not announced:
+  "immediately after I poured" makes the reporter's own test the
+  trigger, and quoting the marketing claim turns a warranty
+  complaint into a self-inflicted experiment.
+- The flat "Bug:" tag does the deadpan work — the more routine the
+  frame, the funnier the admission that the failure was staged.
 - The entry is a single line of plain ASCII inside the 1..200
-  gate; `main.ts` validates length, single-line shape, and trimming
-  before writing, then reads the file back and checks mode 0644.
+  gate; `main.ts` assembles it from tag, symptom, and confession
+  clause, validates length, single-line shape, and trimming before
+  writing, then reads the file back and checks mode 0644.
 
 Run the entry program with:
 

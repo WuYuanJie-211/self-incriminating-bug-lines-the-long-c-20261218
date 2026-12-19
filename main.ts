@@ -7,17 +7,23 @@ import {
 } from "node:fs";
 import { dirname } from "node:path";
 
-// Self-incriminating bug line: the severity tag opens like a
-// routine tracker report, then the verification clause gives the
-// reporter away — the missing confirmation was confirmed by
-// running the destructive command against the production users
-// table three minutes ago, so the proof is the confession.
-const entry =
-  "[Critical] Production database accepts DROP TABLE without " +
-  "confirmation, as verified three minutes ago on users_prod.";
+// Self-incriminating bug line: the report opens like a routine
+// hardware failure, then the cause clause gives the reporter
+// away — the keyboard died right after they deliberately poured
+// iced matcha over it to test the marketing claim. The line is
+// assembled from its tracker tag, symptom, and confession clause
+// so each part can be validated before the join.
+const tag = "Bug:";
+const symptom = "Laptop keyboard stopped working immediately";
+const confession =
+  'after I poured iced matcha on it to test the "spill-resistant" claim.';
+const entry = [tag, symptom, confession].join(" ");
 
 if (entry.length < 1 || entry.length > 200) {
   throw new Error(`entry length ${entry.length} outside 1..200`);
+}
+if (entry.length !== 118) {
+  throw new Error(`entry length ${entry.length} is not the expected 118`);
 }
 if (entry.includes("\n") || entry.includes("\r")) {
   throw new Error("entry must be a single line");
@@ -28,8 +34,14 @@ if (entry !== entry.trim()) {
 if (entry.includes("  ")) {
   throw new Error("entry must not contain double spaces");
 }
-if (!entry.startsWith("[Critical]")) {
-  throw new Error("entry must open with the [Critical] severity tag");
+if (!entry.startsWith("Bug:")) {
+  throw new Error("entry must open with the Bug: tracker tag");
+}
+if (!entry.endsWith("claim.")) {
+  throw new Error("entry must close on the spill-resistant claim");
+}
+if (!confession.startsWith("after I poured")) {
+  throw new Error("confession clause must own the pour in first person");
 }
 
 const out = process.env.ENTRY_OUT || "/output/entry.txt";
